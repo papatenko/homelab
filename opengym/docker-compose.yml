@@ -1,0 +1,39 @@
+services:
+  api:
+    image: ghcr.io/duartesantos8/opengym-api:${OPENGYM_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      PORT: "3000"
+      DATA_DIR: /data
+      TRUST_PROXY: "1"
+      RP_ID: ${RP_ID:?Set RP_ID to the HTTPS hostname}
+      ORIGIN: ${ORIGIN:?Set ORIGIN to the HTTPS origin}
+      RP_NAME: Gym
+      FIRST_USER_ADMIN: "1"
+      INVITE_ONLY: ${INVITE_ONLY:-0}
+      ALLOW_GUEST: "0"
+      MCP: "on"
+    volumes:
+      - ${OPENGYM_DATA_DIR:-/opt/stacks/opengym/data}:/data
+  web:
+    image: ghcr.io/duartesantos8/opengym-web:${OPENGYM_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    depends_on:
+      - api
+      - mcp
+    ports:
+      - "${OPENGYM_BIND_IP:-127.0.0.1}:${OPENGYM_WEB_PORT:-8095}:80"
+    environment:
+      BACKEND: api
+      PORT: "3000"
+      MCP_BACKEND: mcp
+      MCP_PORT: "3100"
+  mcp:
+    image: ghcr.io/duartesantos8/opengym-mcp:${OPENGYM_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    depends_on:
+      - api
+    environment:
+      MCP_PORT: "3100"
+      OPENGYM_API_URL: http://api:3000
+      ORIGIN: ${ORIGIN:?Set ORIGIN to the HTTPS origin}
