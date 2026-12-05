@@ -119,6 +119,10 @@ services:
                 siteMonitor: https://{{HOMEPAGE_VAR_NAS_IP}}:8081
 
         - Apps:
+            - Gym:
+                icon: http://{{HOMEPAGE_VAR_COOLIFY_IP}}:8095/icon-180.png
+                href: http://{{HOMEPAGE_VAR_COOLIFY_IP}}:8095
+                siteMonitor: http://{{HOMEPAGE_VAR_COOLIFY_IP}}:8095/api/health
             - Anki Sync:
                 icon: anki.png
                 href: "http://{{HOMEPAGE_VAR_COOLIFY_IP}}:18881/health"
