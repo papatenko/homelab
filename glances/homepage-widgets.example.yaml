@@ -1,0 +1,30 @@
+---
+# Template only. Enable widgets after secure endpoints are in place.
+# Replace placeholders through Homepage's runtime secret substitution.
+- glances:
+    label: Host 1
+    url: "{{HOMEPAGE_VAR_HEALTH_1_URL}}"
+    username: "{{HOMEPAGE_VAR_HEALTH_1_USER}}"
+    password: "{{HOMEPAGE_VAR_HEALTH_1_PASSWORD}}"
+    version: 5
+    cpu: true
+    mem: true
+    uptime: true
+- glances:
+    label: Host 2
+    url: "{{HOMEPAGE_VAR_HEALTH_2_URL}}"
+    username: "{{HOMEPAGE_VAR_HEALTH_2_USER}}"
+    password: "{{HOMEPAGE_VAR_HEALTH_2_PASSWORD}}"
+    version: 5
+    cpu: true
+    mem: true
+    uptime: true
+- glances:
+    label: Host 3
+    url: "{{HOMEPAGE_VAR_HEALTH_3_URL}}"
+    username: "{{HOMEPAGE_VAR_HEALTH_3_USER}}"
+    password: "{{HOMEPAGE_VAR_HEALTH_3_PASSWORD}}"
+    version: 5
+    cpu: true
+    mem: true
+    uptime: true
