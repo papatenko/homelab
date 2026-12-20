@@ -1,0 +1,15 @@
+/* Allow long service names and status text to shrink instead of widening the page. */
+.services-group,
+.services-list > li {
+  min-width: 0;
+}
+
+/* Lay the host health widgets out in aligned rows (the empty spacer is hidden). */
+div:has(> .information-widget-glances) {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+div:has(> .information-widget-glances) > div:empty {
+  display: none;
+}

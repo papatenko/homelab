@@ -333,7 +333,23 @@ services:
         ---
         # Proxmox integration disabled for credential-free internal link dashboard.
         HOMEPAGE_PROXMOX_YAML
-        rm -f /app/config/custom.css
+        cat > /app/config/custom.css <<'HOMEPAGE_CUSTOM_CSS'
+        /* Allow long service names and status text to shrink instead of widening the page. */
+        .services-group,
+        .services-list > li {
+          min-width: 0;
+        }
+
+        /* Lay the host health widgets out in aligned rows (the empty spacer is hidden). */
+        div:has(> .information-widget-glances) {
+          display: flex !important;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+        div:has(> .information-widget-glances) > div:empty {
+          display: none;
+        }
+        HOMEPAGE_CUSTOM_CSS
         cat > /app/config/custom.js <<'HOMEPAGE_CUSTOM_JS'
         
         HOMEPAGE_CUSTOM_JS
