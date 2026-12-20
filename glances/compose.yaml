@@ -10,6 +10,8 @@ services:
     pid: host
     expose:
       - "61208"
+    networks:
+      - collector
     environment:
       GLANCES_OPT: "-s -B 0.0.0.0 --disable-webui --no-api-doc --disable-autodiscover --disable-config-exec"
     volumes:
@@ -33,3 +35,11 @@ services:
       - ${GLANCES_TLS_KEY:?Set the server private key path}:/etc/caddy/key.pem:ro
     depends_on:
       - glances
+    networks:
+      - collector
+      - ingress
+
+networks:
+  collector:
+    internal: true
+  ingress:

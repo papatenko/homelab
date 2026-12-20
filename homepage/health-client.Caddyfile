@@ -1,0 +1,14 @@
+{
+    auto_https off
+    admin off
+}
+
+http://:8080 {
+    reverse_proxy https://{$HEALTH_UPSTREAM} {
+        header_up Host {$HEALTH_SERVER_NAME}
+        transport http {
+            tls_trust_pool file /etc/caddy/collector-ca.pem
+            tls_server_name {$HEALTH_SERVER_NAME}
+        }
+    }
+}
