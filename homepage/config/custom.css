@@ -16,6 +16,7 @@ div:has(> .information-widget-glances) > div:empty {
 
 /* The widget links point at an internal proxy name, so make them non-clickable. */
 a.information-widget-glances {
+  flex: 0 0 48%;
   pointer-events: none;
   cursor: default;
 }
