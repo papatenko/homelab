@@ -1,8 +1,33 @@
 ---
 # Keep Homepage free of API keys/passwords. Runtime checks live on service cards
-# via siteMonitor entries in services.yaml.
+# via siteMonitor entries in services.yaml. Host health comes from verified,
+# credential-injecting proxies (health-proxy), so no collector secrets live here.
 
 - datetime:
     text_size: xl
     format:
       timeStyle: short
+- glances:
+    label: Raspberry Pi
+    url: http://health-proxy:8081
+    version: 5
+    cpu: true
+    mem: true
+    uptime: true
+    disk: /host
+- glances:
+    label: NAS
+    url: http://health-proxy:8082
+    version: 5
+    cpu: true
+    mem: true
+    uptime: true
+    disk: /host
+- glances:
+    label: Services
+    url: http://health-proxy:8083
+    version: 5
+    cpu: true
+    mem: true
+    uptime: true
+    disk: /host
