@@ -1,0 +1,9 @@
+[Unit]
+Description=Remove unused Docker images with completion monitoring
+After=docker.service
+
+[Service]
+Type=oneshot
+LoadCredential=push-url:/etc/docker-image-prune/push-url
+ExecStart=/usr/bin/python3 /usr/local/libexec/docker-image-prune-monitored.py
+TimeoutStartSec=30min
