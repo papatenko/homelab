@@ -14,3 +14,4 @@ services:
       GLANCES_OPT: "-s -B 0.0.0.0 --disable-webui --no-api-doc --disable-autodiscover --disable-config-exec"
     volumes:
       - ${GLANCES_CONFIG_FILE:?Set an absolute path to a protected Glances configuration file}:/etc/glances/glances.conf:ro
+      - ${GLANCES_DISK_PATH:?Set a host filesystem path to monitor}:/host:ro
