@@ -8,10 +8,28 @@ services:
     cap_drop:
       - ALL
     pid: host
-    ports:
-      - "127.0.0.1:61208:61208"
+    expose:
+      - "61208"
     environment:
       GLANCES_OPT: "-s -B 0.0.0.0 --disable-webui --no-api-doc --disable-autodiscover --disable-config-exec"
     volumes:
       - ${GLANCES_CONFIG_FILE:?Set an absolute path to a protected Glances configuration file}:/etc/glances/glances.conf:ro
       - ${GLANCES_DISK_PATH:?Set a host filesystem path to monitor}:/host:ro
+
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "${GLANCES_BIND_ADDRESS:?Set the LAN bind address}:${GLANCES_TLS_PORT:-61209}:8443"
+    environment:
+      GLANCES_ALLOWED_SOURCE: "${GLANCES_ALLOWED_SOURCE:?Set the Homepage host address}"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${GLANCES_TLS_CERT:?Set the server certificate path}:/etc/caddy/cert.pem:ro
+      - ${GLANCES_TLS_KEY:?Set the server private key path}:/etc/caddy/key.pem:ro
+    depends_on:
+      - glances
