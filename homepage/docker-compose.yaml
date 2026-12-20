@@ -282,10 +282,6 @@ services:
         # via siteMonitor entries in services.yaml. Host health comes from verified,
         # credential-injecting proxies (health-proxy), so no collector secrets live here.
         
-        - datetime:
-            text_size: xl
-            format:
-              timeStyle: short
         - glances:
             label: Raspberry Pi
             url: http://health-proxy:8081
@@ -305,6 +301,14 @@ services:
         - glances:
             label: Services
             url: http://health-proxy:8083
+            version: 5
+            cpu: true
+            mem: true
+            uptime: true
+            disk: /host
+        - glances:
+            label: Hermes
+            url: http://health-proxy:8084
             version: 5
             cpu: true
             mem: true
@@ -388,15 +392,20 @@ services:
         http://:8083 {
             import collector {$$HEALTH_SERVICES_ADDR} glances-services.homelab.internal {$$HEALTH_SERVICES_BASIC}
         }
+        http://:8084 {
+            import collector {$$HEALTH_HERMES_ADDR} glances-hermes.homelab.internal {$$HEALTH_HERMES_BASIC}
+        }
         HEALTH_PROXY_CADDYFILE
         exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
     environment:
       HEALTH_RASPI_ADDR: ${HOMEPAGE_VAR_RASPI_IP}:61209
       HEALTH_NAS_ADDR: ${HOMEPAGE_VAR_NAS_IP}:61209
       HEALTH_SERVICES_ADDR: ${HOMEPAGE_VAR_COOLIFY_IP}:61209
+      HEALTH_HERMES_ADDR: ${HOMEPAGE_VAR_HERMES_IP}:61209
       HEALTH_RASPI_BASIC: ${HEALTH_RASPI_BASIC:?Set the Raspberry Pi collector Basic credential}
       HEALTH_NAS_BASIC: ${HEALTH_NAS_BASIC:?Set the NAS collector Basic credential}
       HEALTH_SERVICES_BASIC: ${HEALTH_SERVICES_BASIC:?Set the Services collector Basic credential}
+      HEALTH_HERMES_BASIC: ${HEALTH_HERMES_BASIC:?Set the Hermes collector Basic credential}
     volumes:
       - /etc/homepage-health/ca.pem:/etc/homepage-health/ca.pem:ro
 
