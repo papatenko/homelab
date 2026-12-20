@@ -333,25 +333,7 @@ services:
         ---
         # Proxmox integration disabled for credential-free internal link dashboard.
         HOMEPAGE_PROXMOX_YAML
-        cat > /app/config/custom.css <<'HOMEPAGE_CUSTOM_CSS'
-        /* Allow long service names and status text to shrink instead of widening the page. */
-        .services-group,
-        .services-list > li {
-          min-width: 0;
-        }
-
-        /* Keep the host health widgets in an aligned two-column grid. Each widget is
-           about 516px wide, so a free-flow row wraps unevenly next to the empty spacer. */
-        div:has(> .information-widget-glances) {
-          display: grid !important;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          justify-items: center;
-          row-gap: 4px;
-        }
-        div:has(> .information-widget-glances) > div:empty {
-          display: none;
-        }
-        HOMEPAGE_CUSTOM_CSS
+        rm -f /app/config/custom.css
         cat > /app/config/custom.js <<'HOMEPAGE_CUSTOM_JS'
         
         HOMEPAGE_CUSTOM_JS
