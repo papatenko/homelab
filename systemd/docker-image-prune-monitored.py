@@ -26,7 +26,7 @@ def heartbeat(status):
 
 def main():
     try:
-        result = subprocess.run(['/usr/bin/docker', 'image', 'prune', '--all', '--filter', 'until=168h', '--force'], check=False)
+        result = subprocess.run(['/usr/bin/docker', 'image', 'prune', '--all', '--filter', 'until=720h', '--force'], check=False)
         ok = result.returncode == 0
     except OSError:
         print('Docker image prune could not be started', file=sys.stderr)

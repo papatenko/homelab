@@ -16,7 +16,7 @@ class JobTests(unittest.TestCase):
     def test_success(self, run, heartbeat):
         run.return_value.returncode = 0
         self.assertEqual(job.main(), 0)
-        self.assertEqual(run.call_args.args[0], ['/usr/bin/docker', 'image', 'prune', '--all', '--filter', 'until=168h', '--force'])
+        self.assertEqual(run.call_args.args[0], ['/usr/bin/docker', 'image', 'prune', '--all', '--filter', 'until=720h', '--force'])
         heartbeat.assert_called_once_with('up')
 
     @patch.object(job, 'heartbeat', return_value=True)
