@@ -9,7 +9,6 @@
     version: 5
     cpu: true
     mem: true
-    uptime: true
     disk: /host
 - glances:
     label: NAS
@@ -17,7 +16,6 @@
     version: 5
     cpu: true
     mem: true
-    uptime: true
     disk: /host
 - glances:
     label: Services
@@ -25,7 +23,6 @@
     version: 5
     cpu: true
     mem: true
-    uptime: true
     disk: /host
 - glances:
     label: Hermes
@@ -33,5 +30,4 @@
     version: 5
     cpu: true
     mem: true
-    uptime: true
     disk: /host
