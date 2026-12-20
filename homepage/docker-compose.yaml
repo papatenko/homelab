@@ -288,7 +288,6 @@ services:
             version: 5
             cpu: true
             mem: true
-            uptime: true
             disk: /host
         - glances:
             label: NAS
@@ -296,7 +295,6 @@ services:
             version: 5
             cpu: true
             mem: true
-            uptime: true
             disk: /host
         - glances:
             label: Services
@@ -304,7 +302,6 @@ services:
             version: 5
             cpu: true
             mem: true
-            uptime: true
             disk: /host
         - glances:
             label: Hermes
@@ -312,7 +309,6 @@ services:
             version: 5
             cpu: true
             mem: true
-            uptime: true
             disk: /host
         HOMEPAGE_WIDGETS_YAML
         cat > /app/config/docker.yaml <<'HOMEPAGE_DOCKER_YAML'
