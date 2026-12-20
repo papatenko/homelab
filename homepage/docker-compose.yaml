@@ -344,10 +344,16 @@ services:
         div:has(> .information-widget-glances) {
           display: flex !important;
           flex-wrap: wrap;
-          justify-content: center;
+          justify-content: space-between;
         }
         div:has(> .information-widget-glances) > div:empty {
           display: none;
+        }
+
+        /* The widget links point at an internal proxy name, so make them non-clickable. */
+        a.information-widget-glances {
+          pointer-events: none;
+          cursor: default;
         }
         HOMEPAGE_CUSTOM_CSS
         cat > /app/config/custom.js <<'HOMEPAGE_CUSTOM_JS'
