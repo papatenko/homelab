@@ -29,8 +29,25 @@ services:
       - "${GLANCES_BIND_ADDRESS:?Set the LAN bind address}:${GLANCES_TLS_PORT:-61209}:8443"
     environment:
       GLANCES_ALLOWED_SOURCE: "${GLANCES_ALLOWED_SOURCE:?Set the Homepage host address}"
+    command:
+      - sh
+      - -c
+      - |
+        set -eu
+        cat > /etc/caddy/Caddyfile <<'GLANCES_PROXY_CADDYFILE'
+        {
+            auto_https off
+            admin off
+        }
+        https://:8443 {
+            tls /etc/caddy/cert.pem /etc/caddy/key.pem
+            @denied not remote_ip {$$GLANCES_ALLOWED_SOURCE}
+            abort @denied
+            reverse_proxy glances:61208
+        }
+        GLANCES_PROXY_CADDYFILE
+        exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
     volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ${GLANCES_TLS_CERT:?Set the server certificate path}:/etc/caddy/cert.pem:ro
       - ${GLANCES_TLS_KEY:?Set the server private key path}:/etc/caddy/key.pem:ro
     depends_on:
