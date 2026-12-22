@@ -196,6 +196,10 @@ services:
                 icon: https://raw.githubusercontent.com/volcengine/OpenViking/main/docs/images/favicon.svg
                 href: http://{{HOMEPAGE_VAR_NAS_IP}}:1933
                 siteMonitor: http://{{HOMEPAGE_VAR_NAS_IP}}:1933
+            - Hister:
+                icon: mdi-magnify-scan
+                href: http://{{HOMEPAGE_VAR_COOLIFY_IP}}:4433
+                siteMonitor: http://{{HOMEPAGE_VAR_COOLIFY_IP}}:4433
             - OmniRoute:
                 icon: http://{{HOMEPAGE_VAR_COOLIFY_IP}}:20128/favicon.svg
                 href: http://{{HOMEPAGE_VAR_COOLIFY_IP}}:20128
