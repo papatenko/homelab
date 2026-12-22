@@ -14,6 +14,8 @@ This runbook follows the repo's current layout: **service directories live at th
 - Prefer Git-backed Portainer stacks with Git updates enabled.
 - Persistent data must live outside Portainer's Git checkout. See [`storage-layout.md`](storage-layout.md).
 - Keep public Git generic: avoid LAN IPs, private domains, hostnames, and tokens unless explicitly approved.
+- **Never link to or monitor a service by domain name or hostname.** Homepage cards, monitors, and any other service links must use the host's IP and the service port only, e.g. `http://{{HOMEPAGE_VAR_NAS_IP}}:4433`, with the IP supplied by a deployment variable (see the "Addressing rule" in the root `README.md`). NPM hostnames are optional access paths, never what Homepage points at.
+- **Every new service gets a Homepage entry. Never skip it.** Adding a service is not complete until its LAN-only Homepage card exists (see Step 4). Do not wait to be asked.
 - Keep the PR scoped to adding the requested service. Do not reorganize existing directories or introduce new top-level categories unless Justin explicitly asks for a repo reorganization.
 - Do not commit host recommendations or Portainer deployment notes into service files. Keep those operational details in the PR body, PR comments, or chat so the repo stays reusable and not tied to a specific deployment target.
 
@@ -112,7 +114,26 @@ Each service README should include:
 - API-key notes if Hermes or integrations use the service, without committing credentials.
 - Validation and rollback notes.
 
-## Step 4 — Open a PR
+## Step 4 — Add the LAN-only Homepage Entry (Required)
+
+**Always do this for every new service, in the same PR.** It is easy to forget, so treat the service as unfinished until this step is done. Do not ask whether to add it.
+
+1. Add a card to the right section of `homepage/config/services.yaml` (create a new section only if none fits; new sections must also be declared in `homepage/config/settings.yaml` with `style: row` and four columns, per the root `README.md`).
+2. Use the LAN-only addressing format: IP and port only, never a domain or NPM hostname.
+
+```yaml
+    - <Service>:
+        icon: <service-icon>
+        href: http://{{HOMEPAGE_VAR_<HOST>_IP}}:<port>
+        siteMonitor: http://{{HOMEPAGE_VAR_<HOST>_IP}}:<port>
+```
+
+3. Keep it concise: label, icon, `href`, `siteMonitor`. Omit descriptions.
+4. Use an existing `HOMEPAGE_VAR_*_IP` variable for the target host (e.g. `HOMEPAGE_VAR_NAS_IP`, `HOMEPAGE_VAR_RASPI_IP`). If the host has none, add the variable to `homepage/docker-compose.yaml` and mention it in the PR so Justin can set it in Portainer. Never commit a literal LAN IP.
+5. Mirror the change into the embedded `services.yaml` (and `settings.yaml`, if touched) blocks in `homepage/docker-compose.yaml` so they stay in sync with the standalone files.
+6. Do this even if the service also gets an NPM hostname. Homepage still points at IP and port.
+
+## Step 5 — Open a PR
 
 Use a branch like:
 
@@ -126,6 +147,7 @@ PR body should include:
 ## Summary
 - Add <service> stack
 - Add example env and deployment notes
+- Add LAN-only Homepage card (IP and port via `HOMEPAGE_VAR_*`)
 
 ## Upstream sources
 - <docs URL>
@@ -142,11 +164,13 @@ PR body should include:
 
 ## Validation
 - [ ] `docker compose -f <service>/docker-compose.yml config` or YAML parse
+- [ ] Homepage card added to `services.yaml` and mirrored in `homepage/docker-compose.yaml`
+- [ ] Homepage card uses `{{HOMEPAGE_VAR_*_IP}}:<port>` only (no hostnames, no literal IPs)
 - [ ] `git diff --check`
 - [ ] Diff reviewed for secrets/topology
 ```
 
-## Step 5 — Deploy in Portainer
+## Step 6 — Deploy in Portainer
 
 Only after Justin confirms deployment.
 
@@ -165,6 +189,7 @@ Verify after deployment:
 - Containers are running/healthy.
 - Persistent mounts point to `/opt/stacks/<service>` or the documented path.
 - Local service endpoint responds.
+- Homepage card appears and its `siteMonitor` dot is green (redeploy/refresh the Homepage stack if needed).
 - Logs show no boot loop or permission errors.
 
 ## Optional Step — Nginx Proxy Manager
@@ -223,6 +248,7 @@ pass insert mcp/<service>/api-token
 If a deployment fails or is abandoned:
 
 - Remove the Portainer stack, if created.
+- Remove the Homepage card (and its embedded copy in `homepage/docker-compose.yaml`).
 - Remove dedicated NPM proxy host, if created.
 - Remove dedicated Authentik app/provider/outpost entry, if created.
 - Remove dedicated DNS record, if created.

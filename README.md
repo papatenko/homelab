@@ -8,7 +8,7 @@ Rename `example.env` to `.env` in any service directory and change variables for
 
 ### Agent-readable workflows
 
-- **docs/agent-service-onboarding.md** — workflow for adding new services at the repo root through upstream Compose discovery, PRs, Portainer Git stacks, optional NPM/Auth, and optional API keys.
+- **docs/agent-service-onboarding.md** — workflow for adding new services at the repo root through upstream Compose discovery, a required LAN-only Homepage card, PRs, Portainer Git stacks, optional NPM/Auth, and optional API keys.
 - **docs/repo-organization-plan.md** — long-term proposal for services, infrastructure, automation, templates, inventories, and runbooks; not part of normal service onboarding.
 - **docs/storage-layout.md** — persistent data conventions for Portainer Git stacks.
 
@@ -24,6 +24,15 @@ that the label cannot. Never commit literal LAN IP addresses in Homepage or
 other homelab configuration. Add or reuse a deployment variable such as
 `HOMEPAGE_VAR_*`, and keep the real address only in Portainer or the applicable
 runtime environment.
+
+### Addressing rule: IP and port only
+
+Never use a domain name or hostname (for example `*.example.com`, `*.local`,
+or an NPM proxy host) to reach a service. Every Homepage `href`, `siteMonitor`,
+and `icon` URL, and every other service link or monitor, must be built as
+`<scheme>://{{HOMEPAGE_VAR_<HOST>_IP}}:<port>[/path]`. This applies to every
+website and service, including ones that also have a proxied public hostname.
+The `HOMEPAGE_VAR_*_IP` values must be IP addresses, not hostnames.
 
 ### Stacks
 
