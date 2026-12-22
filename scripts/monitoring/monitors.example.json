@@ -1,0 +1,41 @@
+{
+  "notification": "My Kuma notification",
+  "groups": [
+    "01-hosts",
+    "02-services",
+    "03-public"
+  ],
+  "http": [
+    [
+      "02-services",
+      "Example service",
+      "http://192.0.2.10:8080",
+      [
+        "200-299"
+      ]
+    ],
+    [
+      "03-public",
+      "Example site",
+      "https://example.com",
+      [
+        "200-299"
+      ]
+    ]
+  ],
+  "tcp": [
+    [
+      "01-hosts",
+      "Example port",
+      "192.0.2.10",
+      22
+    ]
+  ],
+  "ping": [
+    [
+      "01-hosts",
+      "Example host",
+      "192.0.2.10"
+    ]
+  ]
+}
