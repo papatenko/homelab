@@ -1,0 +1,4 @@
+# Real settings and anything specific to one homelab stay out of Git.
+.env
+monitoring/monitors.json
+private/
