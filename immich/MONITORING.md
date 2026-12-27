@@ -1,7 +1,7 @@
 # Immich update policy and alerts
 
-The two app containers follow the `v4` major tag. Watchtower updates them once an
-image is 7 days old. The database and Redis images are pinned and excluded from
+The two app containers follow the `v4` major tag. Watchtower updates them after
+its normal waiting period. The database and Redis images are pinned and excluded from
 Watchtower. A new major version is never picked up automatically.
 
 ## Alerts

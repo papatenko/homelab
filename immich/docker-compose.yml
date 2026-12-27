@@ -12,8 +12,6 @@ name: immich
 services:
   immich-server:
     container_name: immich_server
-    labels:
-      com.centurylinklabs.watchtower.cooldown-delay: 7d
     image: ghcr.io/immich-app/immich-server:${IMMICH_VERSION:-v4}
     environment:
       DB_HOSTNAME: database
@@ -40,8 +38,6 @@ services:
 
   immich-machine-learning:
     container_name: immich_machine_learning
-    labels:
-      com.centurylinklabs.watchtower.cooldown-delay: 7d
     # For hardware acceleration, add one of -[armnn, cuda, rocm, openvino, rknn] to the image tag.
     # Example tag: ${IMMICH_VERSION:-release}-cuda
     image: ghcr.io/immich-app/immich-machine-learning:${IMMICH_VERSION:-v4}
