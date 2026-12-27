@@ -40,7 +40,8 @@ The `HOMEPAGE_VAR_*_IP` values must be IP addresses, not hostnames.
 - **jellyfin/** — Jellyfin media server (split from the former media-stack).
 - **navidrome/** — Navidrome music server with Explo and Aurral discovery.
 - **openwebui/** — Open WebUI + SearXNG + Valkey + Tika + ChromaDB for AI chat with web search and RAG.
-- **whisper/** — Self-hosted OpenAI Whisper speech-to-text API using the small model by default.
+- **parakeet/** — CPU speech-to-text API using NVIDIA Parakeet.
+- **kokoro/** — CPU text-to-speech API using Kokoro-82M.
 - **neutts/** — GPU-backed, on-device NeuTTS-2E API for local speech synthesis.
 - **motioneye/** — motionEye camera monitoring and motion detection stack for the Raspberry Pi.
 - **wallos/** — Wallos personal subscription tracker.

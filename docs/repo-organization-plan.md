@@ -46,7 +46,7 @@ backrest/
 homepage/
 immich/
 nginxproxymanager/
-whisper/
+parakeet/
 ```
 
 That convention is workable short-term. A move to `services/` should happen gradually because Portainer stack compose paths must be updated after each move.

@@ -65,7 +65,7 @@ Do not add a committed "recommended host" section to service READMEs or other re
 Current repo convention is one service directory at repo root, for example:
 
 ```text
-whisper/
+parakeet/
   docker-compose.yml
   example.env
   README.md
