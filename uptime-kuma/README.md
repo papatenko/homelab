@@ -8,10 +8,10 @@ credentials.
 
 - Documentation: <https://github.com/louislam/uptime-kuma/wiki/%F0%9F%94%A7-How-to-Install>
 - Docker image documentation: <https://github.com/louislam/uptime-kuma>
-- Image: `louislam/uptime-kuma:2.5.3` (official release; Uptime Kuma publishes multi-architecture images including ARM64)
+- Image: `louislam/uptime-kuma:2` (official release; Uptime Kuma publishes multi-architecture images including ARM64)
 
-The release tag is pinned for reproducibility. Confirm the upstream release and manifest before
-updating it on a Raspberry Pi.
+The tag follows major version 2, and Watchtower applies new releases. **Never use `latest`:** upstream
+keeps it on version 1, which can't read a version 2 database.
 
 ## Secure, durable defaults
 

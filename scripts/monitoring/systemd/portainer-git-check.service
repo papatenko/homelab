@@ -1,0 +1,14 @@
+[Unit]
+Description=Check that every Portainer stack runs the latest commit
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+StateDirectory=portainer-git-check
+EnvironmentFile=/etc/portainer-git-check/env
+LoadCredential=portainer-token:/etc/portainer-git-check/portainer-token
+LoadCredential=push-url:/etc/portainer-git-check/push-url
+ExecStart=/usr/bin/python3 /usr/local/libexec/portainer-git-check.py
+TimeoutStartSec=2min

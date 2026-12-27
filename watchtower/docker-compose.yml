@@ -2,5 +2,12 @@ services:
   watchtower:
     image: nickfedor/watchtower:latest
     restart: unless-stopped
+    environment:
+      WATCHTOWER_COOLDOWN_DELAY: 3d
+      WATCHTOWER_DISABLE_CONTAINERS: ${WATCHTOWER_DISABLE_CONTAINERS:-}
+      # Only failed updates send a message
+      WATCHTOWER_NOTIFICATION_URL: ${WATCHTOWER_NOTIFICATION_URL:-}
+      WATCHTOWER_NOTIFICATION_REPORT: "true"
+      WATCHTOWER_NOTIFICATION_TEMPLATE: "{{with .Report}}{{range .Failed}}Update failed: {{.Name}} ({{.ImageName}}): {{.Error}}\n{{end}}{{end}}"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
