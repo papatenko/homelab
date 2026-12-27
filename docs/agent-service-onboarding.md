@@ -96,7 +96,7 @@ volumes:
 ```
 
 - Add `restart: unless-stopped` unless upstream says not to.
-- Pin image tags when practical.
+- Follow [AGENTS.md](../AGENTS.md#versions-and-updates) for image tags and updates.
 - Add a healthcheck when a reliable endpoint/command exists.
 - Avoid committing `.env`; commit `example.env` only.
 - Avoid repo-relative persistent data paths such as `./data`.

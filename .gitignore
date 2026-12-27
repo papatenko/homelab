@@ -42,6 +42,10 @@ arr-stack/cache/
 *.log
 __pycache__/
 
+# Private agent rules and pre-push patterns
+/AGENTS.local.md
+/.privacy.local.txt
+
 # Open WebUI runtime state and secret files
 openwebui/.env
 openwebui/runtime/

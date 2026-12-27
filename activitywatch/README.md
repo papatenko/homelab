@@ -38,7 +38,7 @@ Run only the watchers locally; do not run a local `aw-server`, so data is not sp
 
   ```toml
   [server]
-  hostname = "100.89.183.56"
+  hostname = "<services-tailscale-ip>"
   port = "5600"
   ```
 
