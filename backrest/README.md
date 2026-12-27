@@ -15,4 +15,4 @@ Deploy the same `backrest/docker-compose.yml` through Portainer on each host, us
 
 Backrest state is kept outside the Portainer Git checkout. Backup sources are mounted read-only because Backrest only needs to read them.
 
-Each host should use its own repository identity or repository path and its own plan identity, while sharing the same Compose source. Exclude disposable data, such as Whisper data or camera recordings, in the relevant host's Backrest plan rather than changing this shared Compose file.
+Each host should use its own repository identity or repository path and its own plan identity, while sharing the same Compose source. Exclude disposable data, such as downloaded models or camera recordings, in the relevant host's Backrest plan rather than changing this shared Compose file.
