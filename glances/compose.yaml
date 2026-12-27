@@ -1,6 +1,6 @@
 services:
   glances:
-    image: nicolargo/glances:5.0.0
+    image: nicolargo/glances:latest
     restart: unless-stopped
     user: "65534:65534"
     security_opt:
