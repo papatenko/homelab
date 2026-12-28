@@ -13,7 +13,12 @@ def git(*args):
 
 def check_push():
     root = Path(git('rev-parse', '--show-toplevel').decode().strip())
-    terms = [line.strip() for line in (root / '.privacy.local.txt').read_bytes().splitlines()
+    try:
+        rules = (root / '.privacy.local.txt').read_bytes()
+    except FileNotFoundError:
+        common = Path(git('rev-parse', '--path-format=absolute', '--git-common-dir').decode().strip())
+        rules = (common.parent / '.privacy.local.txt').read_bytes()
+    terms = [line.strip() for line in rules.splitlines()
              if line.strip()]
     if not terms:
         raise ValueError('Missing private scan terms')
