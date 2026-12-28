@@ -9,7 +9,6 @@ Set these in your deployment environment; do not commit real secret values.
 ```env
 PG_PASS=<generate a strong password>
 AUTHENTIK_SECRET_KEY=<generate a strong secret>
-AUTHENTIK_TAG=<version, such as 2025.4.4>
 AUTHENTIK_PUBLIC_URL=https://auth.example.com
 ```
 
