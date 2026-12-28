@@ -1,0 +1,43 @@
+name: oikb
+
+# Syncs course files into Open WebUI knowledge bases. It runs beside the files;
+# Open WebUI can run on another host.
+services:
+  oikb:
+    image: ghcr.io/open-webui/oikb:latest
+    container_name: oikb
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=64m
+    environment:
+      OPEN_WEBUI_URL: ${OPEN_WEBUI_URL:?set the Open WebUI address in Portainer}
+      OIKB_API_KEY_FILE: /run/secrets/oikb_api_key
+      LOG_FORMAT: json
+      HOME: /tmp
+      XDG_CONFIG_HOME: /tmp
+    secrets:
+      - open_webui_rag_sync_api_key
+      - oikb_api_key
+    volumes:
+      - ${OIKB_SOURCE_DIR:?set the course files folder in Portainer}:/source:ro
+      - ${OIKB_CONFIG_PATH:?set the config file path in Portainer}:/app/.oikb.yaml:ro
+    # oikb can't read this key from a file, so load it at startup.
+    entrypoint: ["sh", "-c", "OPEN_WEBUI_API_KEY=\"$$(cat /run/secrets/open_webui_rag_sync_api_key)\" exec oikb daemon"]
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health/ready', timeout=5).read()"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+secrets:
+  open_webui_rag_sync_api_key:
+    file: ${OPEN_WEBUI_RAG_SYNC_API_KEY_FILE:?set the key file path in Portainer}
+  oikb_api_key:
+    file: ${OIKB_API_KEY_FILE:?set the key file path in Portainer}
