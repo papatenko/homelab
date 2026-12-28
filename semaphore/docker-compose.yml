@@ -1,6 +1,6 @@
 services:
   semaphore:
-    image: semaphoreui/semaphore:v2.20.23
+    image: semaphoreui/semaphore:latest
     restart: unless-stopped
     environment:
       SEMAPHORE_DB_DIALECT: postgres
@@ -28,9 +28,8 @@ services:
     depends_on:
       database:
         condition: service_healthy
-    labels:
-      com.centurylinklabs.watchtower.enable: "false"
   database:
+    # Keep PostgreSQL on major version 17; major upgrades require a data migration.
     image: postgres:17-alpine
     restart: unless-stopped
     environment:
