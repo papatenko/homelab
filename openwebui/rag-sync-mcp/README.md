@@ -1,5 +1,7 @@
 # Course RAG Sync MCP bridge
 
+**Retired.** Nothing deploys this. `oikb` syncs on its own schedule. The code stays for reference.
+
 The approved runtime hostname is `webuikb.example.com`, with MCP path `/mcp`.
 Supply the hostname through `RAG_SYNC_MCP_ALLOWED_HOST` at deployment, not as a
 portable source default. The current four aliases are the deployment default.

@@ -44,7 +44,8 @@ outgoing commits and ref names. Review the complete diff and PR text too.
 - **arr-stack/** — acquisition: Gluetun/qBittorrent + Prowlarr + Lidarr (+ Sonarr/Radarr/Bazarr/Jellyseerr), all profile-gated.
 - **jellyfin/** — Jellyfin media server (split from the former media-stack).
 - **navidrome/** — Navidrome music server with Explo and Aurral discovery.
-- **openwebui/** — Open WebUI + SearXNG + Valkey + Tika + ChromaDB for AI chat with web search and RAG.
+- **openwebui/** — Open WebUI for AI chat and document search.
+- **oikb/** — Syncs files into Open WebUI knowledge bases.
 - **parakeet/** — CPU speech-to-text API using NVIDIA Parakeet.
 - **kokoro/** — CPU text-to-speech API using Kokoro-82M.
 - **neutts/** — GPU-backed, on-device NeuTTS-2E API for local speech synthesis.
