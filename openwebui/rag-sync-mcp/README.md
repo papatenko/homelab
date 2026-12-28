@@ -1,6 +1,6 @@
 # Course RAG Sync MCP bridge
 
-The approved runtime hostname is `webuikb.papatenko.org`, with MCP path `/mcp`.
+The approved runtime hostname is `webuikb.example.com`, with MCP path `/mcp`.
 Supply the hostname through `RAG_SYNC_MCP_ALLOWED_HOST` at deployment, not as a
 portable source default. The current four aliases are the deployment default.
 A future KB can be added through the explicit `RAG_SYNC_MCP_APPROVED_ALIASES`

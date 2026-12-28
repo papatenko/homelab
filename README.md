@@ -25,14 +25,19 @@ other homelab configuration. Add or reuse a deployment variable such as
 `HOMEPAGE_VAR_*`, and keep the real address only in Portainer or the applicable
 runtime environment.
 
-### Addressing rule: IP and port only
+### Service addresses
 
-Never use a domain name or hostname (for example `*.example.com`, `*.local`,
-or an NPM proxy host) to reach a service. Every Homepage `href`, `siteMonitor`,
-and `icon` URL, and every other service link or monitor, must be built as
-`<scheme>://{{HOMEPAGE_VAR_<HOST>_IP}}:<port>[/path]`. This applies to every
-website and service, including ones that also have a proxied public hostname.
-The `HOMEPAGE_VAR_*_IP` values must be IP addresses, not hostnames.
+See [AGENTS.md](AGENTS.md#addresses) for the direct IP-and-port rule for
+Homepage and Uptime Kuma, and for how other clients reach services.
+
+### Local pre-push check
+
+Requires Python 3. In a regular clone, run `git config --local core.hooksPath .githooks`.
+In a linked worktree with worktree config enabled, use `--worktree` in place of
+`--local`. If a hook path is already configured, integrate this check with it.
+Add a Git-ignored `.privacy.local.txt` with one private domain, address, or
+machine name per line. Keep credentials out of that file. The hook checks
+outgoing commits and ref names. Review the complete diff and PR text too.
 
 ### Stacks
 

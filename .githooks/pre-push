@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Check outgoing changes without printing any matched content."""
+
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+
+def git(*args):
+    return subprocess.check_output(['git', *args], stderr=subprocess.DEVNULL)
+
+
+def check_push():
+    root = Path(git('rev-parse', '--show-toplevel').decode().strip())
+    terms = [line.strip() for line in (root / '.privacy.local.txt').read_bytes().splitlines()
+             if line.strip()]
+    if not terms:
+        raise ValueError('Missing private scan terms')
+
+    private_terms = re.compile(rb'(?<![\w-])(?:' + b'|'.join(map(re.escape, terms))
+                               + rb')(?![\w-])', re.IGNORECASE)
+    private_patterns = re.compile(
+        rb'\b(?:10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01])|'
+        rb'100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7]))\.\d{1,3}\.\d{1,3}\b'
+        rb'|\b[\w.-]+\.ts\.net\b'
+        rb'|-----BEGIN [A-Z ]*PRIVATE KEY-----'
+        rb'|\b(?:gh[pousr]_[a-z0-9]{20,}|github_pat_[a-z0-9_]{20,}|'
+        rb'AKIA[A-Z0-9]{16}|xox[baprs]-[a-z0-9-]{10,})\b', re.IGNORECASE)
+
+    def blocked(text):
+        return private_terms.search(text) or private_patterns.search(text)
+
+    checked = set()
+    for line in sys.stdin.buffer:
+        local_ref, local_oid, remote_ref, remote_oid = line.split()
+        if not local_oid.strip(b'0'):
+            continue  # Ref deletion sends no new content.
+        if blocked(local_ref) or blocked(remote_ref):
+            return False
+        local_commit = git('rev-parse', local_oid + b'^{commit}').strip()
+        if git('cat-file', '-t', local_oid).strip() == b'tag':
+            if blocked(git('for-each-ref', '--format=%(contents)', local_ref)):
+                return False
+        if remote_oid.strip(b'0'):
+            excluded = [b'^' + remote_oid]
+        elif sys.argv[1] in git('remote').decode().splitlines():
+            excluded = ['--not', f'--remotes={sys.argv[1]}']
+        else:
+            excluded = []
+        for oid in git('rev-list', local_commit, *excluded).splitlines():
+            if oid in checked:
+                continue
+            checked.add(oid)
+            if blocked(git('show', '-s', '--format=%B', oid)):
+                return False
+            patch = git('diff-tree', '--root', '-m', '-r', '-p', '--no-renames',
+                        '--no-ext-diff', '--no-textconv', '--no-color', '-U0', oid)
+            for change in patch.splitlines():
+                if change.startswith((b'+', b'diff --git ')) and blocked(change):
+                    return False
+    return True
+
+
+try:
+    if not check_push():
+        sys.exit('Privacy check blocked the push: outgoing changes match a private pattern.')
+except (OSError, ValueError, IndexError, subprocess.CalledProcessError):
+    sys.exit('Privacy check could not run. Check local setup and Git refs before pushing.')
