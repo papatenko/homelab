@@ -4,7 +4,8 @@
 # Ports used on the host: TCP 21115-21119 and UDP 21116.
 services:
   hbbs:
-    image: ${RUSTDESK_IMAGE:-rustdesk/rustdesk-server:1.1.16}
+    # Follow RustDesk's rolling major-version tag for compatibility.
+    image: ${RUSTDESK_IMAGE:-rustdesk/rustdesk-server:1}
     container_name: rustdesk-hbbs
     restart: unless-stopped
     network_mode: host
@@ -19,12 +20,10 @@ services:
       - ${DATA_DIR:-/opt/stacks/rustdesk}/data:/root
     depends_on:
       - hbbr
-    labels:
-      # Pinned image: update deliberately via RUSTDESK_IMAGE.
-      com.centurylinklabs.watchtower.enable: "false"
 
   hbbr:
-    image: ${RUSTDESK_IMAGE:-rustdesk/rustdesk-server:1.1.16}
+    # Keep the relay on the same rolling major-version tag as rendezvous.
+    image: ${RUSTDESK_IMAGE:-rustdesk/rustdesk-server:1}
     container_name: rustdesk-hbbr
     restart: unless-stopped
     network_mode: host
@@ -34,5 +33,3 @@ services:
       ENCRYPTED_ONLY: "1"
     volumes:
       - ${DATA_DIR:-/opt/stacks/rustdesk}/data:/root
-    labels:
-      com.centurylinklabs.watchtower.enable: "false"
