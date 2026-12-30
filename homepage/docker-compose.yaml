@@ -206,9 +206,6 @@ services:
           Storage and Media:
             style: row
             columns: 4
-          Media Stack:
-            style: row
-            columns: 4
           Apps:
             style: row
             columns: 4
