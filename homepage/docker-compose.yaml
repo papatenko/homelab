@@ -72,51 +72,6 @@ services:
                 icon: immich
                 href: http://{{HOMEPAGE_VAR_NAS_IP}}:2283
                 siteMonitor: http://{{HOMEPAGE_VAR_NAS_IP}}:2283
-            - Jellyfin:
-                icon: jellyfin
-                href: http://{{HOMEPAGE_VAR_NAS_IP}}:8096
-                siteMonitor: http://{{HOMEPAGE_VAR_NAS_IP}}:8096
-            - Navidrome:
-                icon: navidrome.svg
-                href: http://{{HOMEPAGE_VAR_NAS_IP}}:4533
-                siteMonitor: http://{{HOMEPAGE_VAR_NAS_IP}}:4533/ping
-            - Explo:
-                href: http://{{HOMEPAGE_VAR_NAS_IP}}:7288
-                siteMonitor: http://{{HOMEPAGE_VAR_NAS_IP}}:7288
-            - Aurral:
-                icon: aurral.svg
-                href: http://{{HOMEPAGE_VAR_NAS_IP}}:3011
-                siteMonitor: http://{{HOMEPAGE_VAR_NAS_IP}}:3011
-
-        - Media Stack:
-            - Lidarr:
-                icon: lidarr.svg
-                href: http://{{HOMEPAGE_VAR_NAS_IP}}:8686
-                siteMonitor: http://{{HOMEPAGE_VAR_NAS_IP}}:8686
-            - Sonarr:
-                icon: sonarr
-                href: http://{{HOMEPAGE_VAR_NAS_IP}}:8989
-                siteMonitor: http://{{HOMEPAGE_VAR_NAS_IP}}:8989
-            - Radarr:
-                icon: radarr
-                href: http://{{HOMEPAGE_VAR_NAS_IP}}:7878
-                siteMonitor: http://{{HOMEPAGE_VAR_NAS_IP}}:7878
-            - Prowlarr:
-                icon: prowlarr
-                href: http://{{HOMEPAGE_VAR_NAS_IP}}:9696
-                siteMonitor: http://{{HOMEPAGE_VAR_NAS_IP}}:9696
-            - Bazarr:
-                icon: bazarr
-                href: http://{{HOMEPAGE_VAR_NAS_IP}}:6767
-                siteMonitor: http://{{HOMEPAGE_VAR_NAS_IP}}:6767
-            - Jellyseerr:
-                icon: jellyseerr
-                href: http://{{HOMEPAGE_VAR_NAS_IP}}:5055
-                siteMonitor: http://{{HOMEPAGE_VAR_NAS_IP}}:5055
-            - qBittorrent:
-                icon: qbittorrent
-                href: https://{{HOMEPAGE_VAR_NAS_IP}}:8081
-                siteMonitor: https://{{HOMEPAGE_VAR_NAS_IP}}:8081
 
         - Apps:
             - Gym:
@@ -204,10 +159,6 @@ services:
                 icon: http://{{HOMEPAGE_VAR_COOLIFY_IP}}:4433/favicon.ico
                 href: http://{{HOMEPAGE_VAR_COOLIFY_IP}}:4433
                 siteMonitor: http://{{HOMEPAGE_VAR_COOLIFY_IP}}:4433
-            - OpenHands:
-                icon: http://{{HOMEPAGE_VAR_COOLIFY_IP}}:8011/canvas/favicon.svg
-                href: http://{{HOMEPAGE_VAR_COOLIFY_IP}}:8011/canvas
-                siteMonitor: http://{{HOMEPAGE_VAR_COOLIFY_IP}}:8011/canvas
             - ActivityWatch:
                 icon: http://{{HOMEPAGE_VAR_COOLIFY_IP}}:5600/logo.png
                 href: http://{{HOMEPAGE_VAR_COOLIFY_IP}}:5600
@@ -253,9 +204,6 @@ services:
             style: row
             columns: 4
           Storage and Media:
-            style: row
-            columns: 4
-          Media Stack:
             style: row
             columns: 4
           Apps:

@@ -91,7 +91,6 @@ specific about what must be confirmed without asserting a private endpoint.
 | `03-nas-services` | `KUMA · NAS · Nextcloud` | Nextcloud service | HTTP(S) | 5m / 10s / 2 | Confirmed status/health route returns expected status | Candidate; confirm route and TLS; do not infer from Homepage alone |
 | `03-nas-services` | `KUMA · NAS · Immich` | Immich service | HTTP(S) | 5m / 10s / 2 | Confirmed login-free health route returns expected status | Candidate; confirm route and suitable health path |
 | `03-nas-services` | `KUMA · NAS · Jellyfin` | Media service | HTTP(S) | 5m / 10s / 2 | Confirmed landing/health route returns expected status | Candidate; confirm route and auth-free behavior |
-| `03-nas-services` | `KUMA · NAS · download services` | Sonarr/Radarr/Prowlarr and related services | HTTP(S) | 5m / 10s / 2 | Each approved service route returns expected status | Candidate; expand only from live n8n watchlist; do not assume Homepage ports are reachable |
 | `04-monitoring` | `KUMA · Uptime Kuma · self health` | Kuma itself | HTTP(S) | 1m / 10s / 2 | Local/private Kuma status route succeeds | Candidate; confirm deployment URL after installation |
 | `04-monitoring` | `KUMA · ntfy · publish path` | ntfy service | HTTP(S) or TCP | 1m / 10s / 2 | Approved login-free health route succeeds | Candidate; confirm route after deployment; auth topics are not embedded here |
 

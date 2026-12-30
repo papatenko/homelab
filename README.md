@@ -47,7 +47,6 @@ outgoing commits and ref names. Review the complete diff and PR text too.
 - **openwebui/** — Open WebUI + SearXNG + Valkey + Tika + ChromaDB for AI chat with web search and RAG.
 - **parakeet/** — CPU speech-to-text API using NVIDIA Parakeet.
 - **kokoro/** — CPU text-to-speech API using Kokoro-82M.
-- **neutts/** — GPU-backed, on-device NeuTTS-2E API for local speech synthesis.
 - **motioneye/** — motionEye camera monitoring and motion detection stack for the Raspberry Pi.
 - **wallos/** — Wallos personal subscription tracker.
 - **authentik/** — Authentik identity provider for SSO.
