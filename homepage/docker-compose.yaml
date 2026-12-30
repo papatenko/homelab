@@ -103,10 +103,6 @@ services:
                 siteMonitor: http://{{HOMEPAGE_VAR_COOLIFY_IP}}:8010/v2/languages
 
         - Backups:
-            - Proxmox Backup Server:
-                icon: proxmox
-                href: https://{{HOMEPAGE_VAR_PBS_IP}}:8007
-                siteMonitor: https://{{HOMEPAGE_VAR_PBS_IP}}:8007
             - NAS Backrest:
                 icon: backrest.svg
                 href: http://{{HOMEPAGE_VAR_NAS_IP}}:9898
