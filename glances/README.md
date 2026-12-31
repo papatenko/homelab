@@ -11,3 +11,14 @@ Set `GLANCES_DISK_PATH` to a non-sensitive directory on the filesystem to measur
 Upstream documentation: https://glances.readthedocs.io/en/latest/docker.html and https://glances.readthedocs.io/en/latest/quickstart.html.
 
 Validate with `GLANCES_CONFIG_FILE=/absolute/config GLANCES_DISK_PATH=/absolute/disk GLANCES_BIND_ADDRESS=127.0.0.1 GLANCES_ALLOWED_SOURCE=127.0.0.1 GLANCES_TLS_CERT=/absolute/cert GLANCES_TLS_KEY=/absolute/key docker compose -f glances/compose.yaml config`. The example addresses are for rendering only, not a production access policy. Roll back by removing only the collector stack after confirming it owns no persistent data; preserve the external configuration until no consumers need it.
+
+## Optional native MCP pilot
+
+The `mcp` profile starts a separate Glances 5 collector for CPU, memory, load, and their built-in alerts. It does not change the existing collector or its TLS proxy and does not share their network or host mounts. Enable it on only one selected Docker Engine 28+ host. Do not proxy this service or publish its port on another interface.
+
+1. Provision a dedicated credential in the secret manager. Use Glances `--set-password` to generate the hash and put it in `[outputs] password` in a separate config file readable by UID/GID 65534 but not by other untrusted users. Use the corresponding Basic auth username (`glances` by default). Do not reuse the dashboard password or change the MCP Host allowlist.
+2. Verify the selected loopback port is free. Set `GLANCES_MCP_CONFIG_FILE` to the protected file's absolute path and `COMPOSE_PROFILES=mcp` in the selected stack only. `GLANCES_MCP_PORT` optionally changes the loopback port. A missing or invalid hash or MCP dependency prevents startup.
+3. Use a loopback-to-loopback SSH forward over approved host access (or a client on the same host). Connect to `http://127.0.0.1:<local-port>/mcp` using Streamable HTTP and Basic credentials from the secret manager. Verify the socket is loopback-only, the host's non-loopback address is unreachable on that port, missing or incorrect credentials receive HTTP 401, and an authenticated session can read CPU, memory and load. Verify the existing dashboard route still works.
+4. To roll back, disable the client and SSH forward, stop only `glances-mcp`, then remove `mcp` from `COMPOSE_PROFILES` and its optional settings before redeploying. Verify the loopback listener is gone and the existing collector is still healthy.
+
+Upstream protocol and authentication: https://glances.readthedocs.io/en/latest/api/mcp.html.
