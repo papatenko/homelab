@@ -56,7 +56,49 @@ services:
       - collector
       - ingress
 
+  glances-mcp:
+    profiles: [mcp]
+    image: nicolargo/glances:latest
+    restart: unless-stopped
+    user: "65534:65534"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:${GLANCES_MCP_PORT:-61210}:61208"
+    networks:
+      - mcp
+    volumes:
+      - type: bind
+        source: ${GLANCES_MCP_CONFIG_FILE:-/dev/null}
+        target: /etc/glances/glances.conf
+        read_only: true
+        bind:
+          create_host_path: false
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        python - <<'PY'
+        from configparser import ConfigParser, Error
+        from glances.outputs.glances_mcp import MCP_AVAILABLE
+        from glances.security import is_password_hash
+
+        config = ConfigParser(interpolation=None)
+        try:
+            config.read('/etc/glances/glances.conf')
+            protected = is_password_hash(config.get('outputs', 'password', fallback='').strip())
+        except Error:
+            protected = False
+        if not (protected and MCP_AVAILABLE):
+            raise SystemExit('MCP requires its dependency and a valid Glances password hash')
+        PY
+        exec glances -s -C /etc/glances/glances.conf -B 0.0.0.0 --enable-mcp \
+          --disable-plugin all --enable-plugin cpu,mem,load \
+          --disable-webui --no-api-doc --disable-autodiscover --disable-config-exec
+
 networks:
   collector:
     internal: true
   ingress:
+  mcp:
